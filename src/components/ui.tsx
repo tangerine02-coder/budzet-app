@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { Link } from 'react-router-dom';
 import { formatMoney } from '../lib/money';
+import type { Hue } from '../lib/categories';
 import type { Grosze, Obligation } from '../types';
 import { toast } from './toast';
 
@@ -266,30 +267,35 @@ export function CategoryPicker<T extends string>({
 }: {
   label: string;
   value: T;
-  options: { value: T; label: string; icon: React.ComponentType<{ size?: number }> }[];
+  options: { value: T; label: string; icon: React.ComponentType<{ size?: number }>; hue?: Hue }[];
   onChange: (v: T) => void;
 }) {
   return (
     <fieldset className="flex flex-col gap-1.5">
       <legend className="mb-1.5 text-sm font-medium text-muted">{label}</legend>
       <div className="grid grid-cols-4 gap-2">
-        {options.map(({ value: v, label: l, icon: Icon }) => (
-          <button
-            key={v}
-            type="button"
-            aria-pressed={v === value}
-            onClick={() => onChange(v)}
-            className={cx(
-              'flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-2xl border px-1 text-center text-[12px] leading-tight transition-colors',
-              v === value
-                ? 'border-accent bg-accent-soft text-accent'
-                : 'border-line bg-surface text-muted hover:text-ink',
-            )}
-          >
-            <Icon size={20} />
-            <span>{l}</span>
-          </button>
-        ))}
+        {options.map(({ value: v, label: l, icon: Icon, hue }) => {
+          const selected = v === value;
+          const c = hue ? `var(--c-${hue})` : 'var(--accent)';
+          return (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onChange(v)}
+              style={selected ? { borderColor: c, backgroundColor: hue ? `var(--c-${hue}-soft)` : 'var(--accent-soft)', color: c } : undefined}
+              className={cx(
+                'flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-2xl border-2 px-1 text-center text-[12px] leading-tight transition-colors',
+                selected ? 'font-semibold' : 'border-transparent bg-surface text-muted shadow-lift hover:text-ink',
+              )}
+            >
+              <span style={selected ? undefined : { color: c }}>
+                <Icon size={21} />
+              </span>
+              <span>{l}</span>
+            </button>
+          );
+        })}
       </div>
     </fieldset>
   );
@@ -328,9 +334,9 @@ export function StatusMark({ status, withText }: { status: Obligation['status'];
       className={cx(
         'inline-block size-2.5 shrink-0 rounded-full',
         status === 'paid' && 'bg-income',
-        status === 'due' && 'border-2 border-accent',
+        status === 'due' && 'border-2 border-warn',
         status === 'overdue' && 'bg-expense ring-3 ring-expense-soft',
-        status === 'scheduled' && 'size-2! rotate-45 rounded-[1.5px]! border-2 border-muted',
+        status === 'scheduled' && 'size-2! rotate-45 rounded-[1.5px]! border-2 border-scheduled',
       )}
     />
   );
@@ -340,9 +346,9 @@ export function StatusMark({ status, withText }: { status: Obligation['status'];
       className={cx(
         'inline-flex items-center gap-1.5 text-[13px] font-medium',
         status === 'paid' && 'text-income',
-        status === 'due' && 'text-accent',
+        status === 'due' && 'text-warn',
         status === 'overdue' && 'text-expense',
-        status === 'scheduled' && 'text-muted',
+        status === 'scheduled' && 'text-scheduled',
       )}
     >
       {dot}

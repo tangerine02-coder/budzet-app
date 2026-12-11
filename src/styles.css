@@ -3,70 +3,138 @@
 @import '@fontsource-variable/bricolage-grotesque/standard.css';
 
 /* ---------- Tokeny kolorów ----------
-   Jasny: chłodny papier i granat jak farba na banknocie, ultramaryna jako kolor działań.
-   Ciemny: nocny granat, te same role w jaśniejszych odcieniach. */
+   Kolor przewodni: szmaragdowa zieleń. Statusy jak sygnalizacja: zapłacone zielone,
+   do zapłaty bursztynowe, po terminie czerwone; subskrypcje fioletowe.
+   Każda kategoria ma własny kolor (zmienne --c-*). */
 :root {
-  --paper: #f3f4f7;
+  --paper: #eef3ef;
   --surface: #ffffff;
-  --sunken: #e9ebf1;
-  --ink: #1b2236;
-  --muted: #5f6680;
-  --faint: #8c92a8;
-  --line: #dcdfe8;
-  --accent: #3346c8;
+  --sunken: #e2ebe5;
+  --ink: #12241c;
+  --muted: #56685f;
+  --faint: #8a9a92;
+  --line: #d6e0da;
+  --accent: #0e7a55;
   --accent-ink: #ffffff;
-  --accent-soft: #e4e7fb;
-  --income: #1e7b4f;
-  --income-soft: #ddf1e6;
-  --expense: #b4233c;
-  --expense-soft: #f8e1e5;
-  --warn: #a86a0c;
-  --warn-soft: #f7ecd6;
-  --shadow: 0 1px 2px rgb(27 34 54 / 0.06), 0 8px 24px -12px rgb(27 34 54 / 0.18);
+  --accent-soft: #d3efe2;
+  --hero: #0f4d3a;
+  --hero-ink: #eef9f3;
+  --hero-muted: #a6cbbb;
+  --hero-income: #8ee6b5;
+  --hero-expense: #ffb3bf;
+  --hero-due: #f5c056;
+  --hero-scheduled: #d6bdff;
+  --income: #1f8a4c;
+  --income-soft: #ddf3e4;
+  --expense: #c8394f;
+  --expense-soft: #fbe2e6;
+  --warn: #c0740a;
+  --warn-soft: #fbefd6;
+  --scheduled: #7a45c8;
+  --shadow: 0 1px 2px rgb(18 36 28 / 0.06), 0 8px 24px -12px rgb(18 36 28 / 0.2);
+
+  /* kolory kategorii: mocny (ikona) i jasny (tło) */
+  --c-green: #1f8a4c;  --c-green-soft: #ddf3e4;
+  --c-emerald: #0e7a55; --c-emerald-soft: #d3efe2;
+  --c-teal: #0e7c86;   --c-teal-soft: #d5f0f2;
+  --c-sky: #0b72b3;    --c-sky-soft: #dceefa;
+  --c-blue: #2f5bd3;   --c-blue-soft: #e0e8fb;
+  --c-indigo: #4b4fc9; --c-indigo-soft: #e5e5fa;
+  --c-violet: #7a45c8; --c-violet-soft: #eee5fa;
+  --c-pink: #c2408e;   --c-pink-soft: #fae3f0;
+  --c-rose: #c8394f;   --c-rose-soft: #fbe2e6;
+  --c-orange: #cf5a17; --c-orange-soft: #fce8d9;
+  --c-amber: #b06f05;  --c-amber-soft: #faefd3;
+  --c-lime: #5a870d;   --c-lime-soft: #eaf4d3;
+  --c-slate: #586a62;  --c-slate-soft: #e4ebe7;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #10131f;
-    --surface: #191d2c;
-    --sunken: #0b0e18;
-    --ink: #e9ebf3;
-    --muted: #9aa0b8;
-    --faint: #6d7390;
-    --line: #2a2f44;
-    --accent: #94a2ff;
-    --accent-ink: #10131f;
-    --accent-soft: #232a52;
-    --income: #5bc98f;
-    --income-soft: #17322a;
-    --expense: #ff7a8a;
-    --expense-soft: #3a1b25;
-    --warn: #e8b04b;
-    --warn-soft: #362a14;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
-    color-scheme: dark;
+  --paper: #0d1512;
+  --surface: #15201b;
+  --sunken: #0a100d;
+  --ink: #e6f1eb;
+  --muted: #9cb2a8;
+  --faint: #6c8279;
+  --line: #24332c;
+  --accent: #4cd69a;
+  --accent-ink: #0d1512;
+  --accent-soft: #143a2b;
+  --hero: #114030;
+  --hero-ink: #eef9f3;
+  --hero-muted: #9cc7b5;
+  --hero-income: #8ee6b5;
+  --hero-expense: #ffb3bf;
+  --hero-due: #f5c056;
+  --hero-scheduled: #d6bdff;
+  --income: #5fd08e;
+  --income-soft: #173526;
+  --expense: #ff8295;
+  --expense-soft: #3d1a22;
+  --warn: #f2b24c;
+  --warn-soft: #382b12;
+  --scheduled: #bc97ff;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+
+  --c-green: #5fd08e;  --c-green-soft: #173526;
+  --c-emerald: #4cd69a; --c-emerald-soft: #123528;
+  --c-teal: #4cc9d3;   --c-teal-soft: #10333a;
+  --c-sky: #5cb8f0;    --c-sky-soft: #112f44;
+  --c-blue: #84a3ff;   --c-blue-soft: #1a2647;
+  --c-indigo: #9b9eff; --c-indigo-soft: #22244a;
+  --c-violet: #bc97ff; --c-violet-soft: #2c2148;
+  --c-pink: #f48cc8;   --c-pink-soft: #3a1a30;
+  --c-rose: #ff8a9c;   --c-rose-soft: #3d1a22;
+  --c-orange: #ff9f5e; --c-orange-soft: #3b2414;
+  --c-amber: #f2c04f;  --c-amber-soft: #382b12;
+  --c-lime: #a9db5c;   --c-lime-soft: #253312;
+  --c-slate: #a4b3ad;  --c-slate-soft: #222c28;
+  color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --paper: #10131f;
-  --surface: #191d2c;
-  --sunken: #0b0e18;
-  --ink: #e9ebf3;
-  --muted: #9aa0b8;
-  --faint: #6d7390;
-  --line: #2a2f44;
-  --accent: #94a2ff;
-  --accent-ink: #10131f;
-  --accent-soft: #232a52;
-  --income: #5bc98f;
-  --income-soft: #17322a;
-  --expense: #ff7a8a;
-  --expense-soft: #3a1b25;
-  --warn: #e8b04b;
-  --warn-soft: #362a14;
+  --paper: #0d1512;
+  --surface: #15201b;
+  --sunken: #0a100d;
+  --ink: #e6f1eb;
+  --muted: #9cb2a8;
+  --faint: #6c8279;
+  --line: #24332c;
+  --accent: #4cd69a;
+  --accent-ink: #0d1512;
+  --accent-soft: #143a2b;
+  --hero: #114030;
+  --hero-ink: #eef9f3;
+  --hero-muted: #9cc7b5;
+  --hero-income: #8ee6b5;
+  --hero-expense: #ffb3bf;
+  --hero-due: #f5c056;
+  --hero-scheduled: #d6bdff;
+  --income: #5fd08e;
+  --income-soft: #173526;
+  --expense: #ff8295;
+  --expense-soft: #3d1a22;
+  --warn: #f2b24c;
+  --warn-soft: #382b12;
+  --scheduled: #bc97ff;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+
+  --c-green: #5fd08e;  --c-green-soft: #173526;
+  --c-emerald: #4cd69a; --c-emerald-soft: #123528;
+  --c-teal: #4cc9d3;   --c-teal-soft: #10333a;
+  --c-sky: #5cb8f0;    --c-sky-soft: #112f44;
+  --c-blue: #84a3ff;   --c-blue-soft: #1a2647;
+  --c-indigo: #9b9eff; --c-indigo-soft: #22244a;
+  --c-violet: #bc97ff; --c-violet-soft: #2c2148;
+  --c-pink: #f48cc8;   --c-pink-soft: #3a1a30;
+  --c-rose: #ff8a9c;   --c-rose-soft: #3d1a22;
+  --c-orange: #ff9f5e; --c-orange-soft: #3b2414;
+  --c-amber: #f2c04f;  --c-amber-soft: #382b12;
+  --c-lime: #a9db5c;   --c-lime-soft: #253312;
+  --c-slate: #a4b3ad;  --c-slate-soft: #222c28;
   color-scheme: dark;
 }
 
@@ -81,12 +149,20 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --color-hero-muted: var(--hero-muted);
+  --color-hero-income: var(--hero-income);
+  --color-hero-expense: var(--hero-expense);
+  --color-hero-due: var(--hero-due);
+  --color-hero-scheduled: var(--hero-scheduled);
   --color-income: var(--income);
   --color-income-soft: var(--income-soft);
   --color-expense: var(--expense);
   --color-expense-soft: var(--expense-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
+  --color-scheduled: var(--scheduled);
   --font-sans: 'Onest Variable', system-ui, sans-serif;
   --font-display: 'Bricolage Grotesque Variable', 'Onest Variable', system-ui, sans-serif;
   --shadow-lift: var(--shadow);
@@ -140,7 +216,7 @@ dialog.sheet {
 }
 
 dialog.sheet::backdrop {
-  background: rgb(11 14 24 / 0.45);
+  background: rgb(8 20 15 / 0.5);
 }
 
 dialog.sheet[open] {

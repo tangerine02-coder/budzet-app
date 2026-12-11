@@ -101,7 +101,7 @@ function InstallmentFormInner({ existing }: { existing?: Installment }) {
           label="Rodzaj"
           value={type}
           onChange={setType}
-          options={Object.entries(INSTALLMENT_TYPES).map(([value, m]) => ({ value: value as InstallmentType, label: m.label, icon: m.icon }))}
+          options={Object.entries(INSTALLMENT_TYPES).map(([value, m]) => ({ value: value as InstallmentType, label: m.label, icon: m.icon, hue: m.hue }))}
         />
         <TextInput label="Nazwa" placeholder="np. Raty za laptop" value={name} onChange={(e) => setName(e.target.value)} error={submitted ? errors.name : null} />
         <MoneyInput label="Rata miesięczna" value={monthly} onChange={setMonthly} large error={submitted ? errors.monthly : null} />

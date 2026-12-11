@@ -1,6 +1,7 @@
 import { ChevronRight, type LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { type Hue, hueStyle } from '../lib/categories';
 import { cx } from './ui';
 
 /** Wiersz listy: ikona, tytuł + podpis, prawa kolumna (kwota/status), cały klikalny. */
@@ -8,6 +9,7 @@ export function ListRow({
   to,
   icon: Icon,
   iconTone = 'neutral',
+  hue,
   title,
   subtitle,
   right,
@@ -16,6 +18,8 @@ export function ListRow({
   to: string;
   icon: LucideIcon;
   iconTone?: 'neutral' | 'income' | 'expense' | 'accent' | 'warn' | 'muted';
+  /** kolor kategorii; status „po terminie” i „wstrzymane” (iconTone expense/muted) mają pierwszeństwo */
+  hue?: Hue;
   title: ReactNode;
   subtitle?: ReactNode;
   right?: ReactNode;
@@ -25,6 +29,7 @@ export function ListRow({
     <li>
       <Link to={to} className="flex items-center gap-3.5 px-4 py-3.5 hover:bg-sunken/60 focus-visible:bg-sunken/60">
         <span
+          style={hue && iconTone !== 'expense' && iconTone !== 'muted' ? hueStyle(hue) : undefined}
           className={cx(
             'grid size-10 shrink-0 place-items-center rounded-full',
             iconTone === 'neutral' && 'bg-sunken text-ink',

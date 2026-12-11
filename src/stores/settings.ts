@@ -48,7 +48,7 @@ export function applyTheme(theme: ThemeChoice) {
   const dark =
     theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-    (m as HTMLMetaElement).content = dark ? '#10131F' : '#F3F4F7';
+    (m as HTMLMetaElement).content = dark ? '#0D1512' : '#EEF3EF';
     m.removeAttribute('media');
   });
 }
@@ -61,7 +61,7 @@ interface LockState {
 }
 
 export const useLock = create<LockState>()((set) => ({
-  unlocked: false,
+  unlocked: __PREVIEW__,
   unlock: () => set({ unlocked: true }),
   lock: () => set({ unlocked: false }),
 }));

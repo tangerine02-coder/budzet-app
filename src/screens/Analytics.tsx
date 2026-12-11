@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Amount, IconButton, RowGroup, Section, cx } from '../components/ui';
 import { useBudgetData } from '../data';
 import { installmentStats, monthTotals, obligationsForMonth, percentChange } from '../lib/calc';
-import { EXPENSE_CATEGORIES } from '../lib/categories';
+import { EXPENSE_CATEGORIES, hueStyle } from '../lib/categories';
 import { addMonths, currentMonth, dateInMonth, formatDate, formatMonth, formatMonthGenitive, monthsBetween, today } from '../lib/dates';
 import { formatMoney } from '../lib/money';
 
@@ -64,7 +64,7 @@ export function Analytics() {
               const share = totals.expense ? amount / totals.expense : 0;
               return (
                 <li key={category} className="flex items-center gap-3.5 px-4 py-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sunken">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-full" style={hueStyle(meta.hue)}>
                     <Icon size={17} />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -74,7 +74,7 @@ export function Analytics() {
                     </div>
                     <div className="mt-1.5 flex items-center gap-3">
                       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-sunken">
-                        <div className="h-full rounded-full bg-accent" style={{ width: `${(amount / maxCat) * 100}%` }} />
+                        <div className="h-full rounded-full" style={{ width: `${(amount / maxCat) * 100}%`, backgroundColor: `var(--c-${meta.hue})` }} />
                       </div>
                       <span className="num w-10 text-right text-[13px] text-muted">{Math.round(share * 100)}%</span>
                     </div>

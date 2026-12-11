@@ -93,9 +93,13 @@ export function Settings() {
           Dane są zapisane tylko w tej przeglądarce. Rób kopię zapasową — po wyczyszczeniu danych przeglądarki zniknęłyby.
         </p>
         <RowGroup>
-          <ActionRow icon={<Download size={19} />} title="Zapisz kopię zapasową" text="Plik .json ze wszystkimi danymi" onClick={exportBackup} />
+          {!__PREVIEW__ && (
+            <ActionRow icon={<Download size={19} />} title="Zapisz kopię zapasową" text="Plik .json ze wszystkimi danymi" onClick={exportBackup} />
+          )}
           <ActionRow icon={<Upload size={19} />} title="Wczytaj kopię zapasową" text="Zastępuje obecne dane" onClick={() => fileRef.current?.click()} />
-          <ActionRow icon={<FileSpreadsheet size={19} />} title="Pobierz historię jako CSV" text="Do otwarcia w Excelu lub Arkuszach" onClick={exportCsv} />
+          {!__PREVIEW__ && (
+            <ActionRow icon={<FileSpreadsheet size={19} />} title="Pobierz historię jako CSV" text="Do otwarcia w Excelu lub Arkuszach" onClick={exportCsv} />
+          )}
           <ActionRow icon={<Database size={19} />} title="Wczytaj dane przykładowe" text="Żeby przetestować aplikację; zastępuje obecne dane" onClick={() => setConfirm('demo')} />
         </RowGroup>
         <input

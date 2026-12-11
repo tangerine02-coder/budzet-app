@@ -7,7 +7,7 @@ import { toast } from '../components/toast';
 import { Button, ExternalButton, IconButton, RowGroup, Section } from '../components/ui';
 import { repos, useEntity } from '../data';
 import { nextSubscriptionDate, subscriptionMonthlyCost } from '../lib/calc';
-import { SUBSCRIPTION_CATEGORIES } from '../lib/categories';
+import { SUBSCRIPTION_CATEGORIES, hueStyle } from '../lib/categories';
 import { addDays, formatDate, relativeDay, today } from '../lib/dates';
 import { formatMoney } from '../lib/money';
 
@@ -49,7 +49,7 @@ export function SubscriptionDetail() {
 
       <section className="flex flex-col gap-4">
         <div className="flex items-center gap-3 text-muted">
-          <span className="grid size-10 place-items-center rounded-full bg-sunken text-ink">
+          <span className="grid size-10 place-items-center rounded-full" style={hueStyle(meta.hue)}>
             <Icon size={19} />
           </span>
           <span>{meta.label}</span>

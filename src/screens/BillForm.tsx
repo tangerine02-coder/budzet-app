@@ -84,7 +84,7 @@ function BillFormInner({ existing }: { existing?: Bill }) {
           label="Rodzaj"
           value={category}
           onChange={pickCategory}
-          options={Object.entries(BILL_CATEGORIES).map(([value, m]) => ({ value: value as BillCategory, label: m.label, icon: m.icon }))}
+          options={Object.entries(BILL_CATEGORIES).map(([value, m]) => ({ value: value as BillCategory, label: m.label, icon: m.icon, hue: m.hue }))}
         />
         <TextInput label="Nazwa" value={name} onChange={(e) => setName(e.target.value)} error={submitted ? errors.name : null} />
         <MoneyInput label="Kwota" value={amount} onChange={setAmount} large error={submitted ? errors.amount : null} hint="Typowa kwota — przy zapłacie wpiszesz faktyczną." />

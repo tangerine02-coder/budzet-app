@@ -74,7 +74,7 @@ function SubscriptionFormInner({ existing }: { existing?: Subscription }) {
           label="Kategoria"
           value={category}
           onChange={setCategory}
-          options={Object.entries(SUBSCRIPTION_CATEGORIES).map(([value, m]) => ({ value: value as SubscriptionCategory, label: m.label, icon: m.icon }))}
+          options={Object.entries(SUBSCRIPTION_CATEGORIES).map(([value, m]) => ({ value: value as SubscriptionCategory, label: m.label, icon: m.icon, hue: m.hue }))}
         />
         <TextInput label="Nazwa" placeholder="np. serwis z filmami, karnet na jogę" value={name} onChange={(e) => setName(e.target.value)} error={submitted ? errors.name : null} />
         <MoneyInput label="Kwota" value={amount} onChange={setAmount} large error={submitted ? errors.amount : null} />

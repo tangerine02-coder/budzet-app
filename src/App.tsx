@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { HashRouter, MemoryRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { repos } from './data';
+import { loadDemoData } from './data/demo';
 import { AppShell } from './components/AppShell';
 import { Toaster } from './components/toast';
 import { Analytics } from './screens/Analytics';
@@ -31,10 +33,15 @@ export default function App() {
 
   useAutoLock();
 
+  // Podgląd startuje od razu z danymi przykładowymi.
+  useEffect(() => {
+    if (__PREVIEW__ && !repos.transactions.getSnapshot().length && !repos.bills.getSnapshot().length) loadDemoData();
+  }, []);
+
   return (
     <>
       {unlocked ? (
-        <HashRouter>
+        <Router>
           <Routes>
             <Route element={<AppShell />}>
               <Route index element={<Dashboard />} />
@@ -56,7 +63,7 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>
-        </HashRouter>
+        </Router>
       ) : (
         <LockScreen />
       )}
@@ -65,9 +72,13 @@ export default function App() {
   );
 }
 
+// W podglądzie (strona w ramce) adres strony nie jest dostępny, więc trasy trzymamy w pamięci.
+const Router = __PREVIEW__ ? MemoryRouter : HashRouter;
+
 /** Blokada po powrocie do aplikacji, jeśli była w tle dłużej niż ustawiony czas. */
 function useAutoLock() {
   useEffect(() => {
+    if (__PREVIEW__) return;
     let hiddenAt: number | null = null;
     const onVisibility = () => {
       if (document.visibilityState === 'hidden') {

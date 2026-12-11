@@ -19,7 +19,7 @@ import {
 import { deleteBill, markBillPaid, unmarkBillPaid } from '../data/actions';
 import { repos, useEntity } from '../data';
 import { billDueDate, billHistory, billIsDueInMonth, nextBillMonth, paymentStatus } from '../lib/calc';
-import { BILL_CATEGORIES, INTERVAL_LABELS } from '../lib/categories';
+import { BILL_CATEGORIES, INTERVAL_LABELS, hueStyle } from '../lib/categories';
 import { currentMonth, formatDate, formatMonth, formatShortDate, today } from '../lib/dates';
 import { formatAccount, formatMoney } from '../lib/money';
 import type { MonthKey } from '../types';
@@ -63,7 +63,7 @@ export function BillDetail() {
 
       <section className="flex flex-col gap-4">
         <div className="flex items-center gap-3 text-muted">
-          <span className="grid size-10 place-items-center rounded-full bg-accent-soft text-accent">
+          <span className="grid size-10 place-items-center rounded-full" style={hueStyle(meta.hue)}>
             <Icon size={19} />
           </span>
           <span>

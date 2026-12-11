@@ -20,7 +20,7 @@ import {
 import { repos, useEntity } from '../data';
 import { deleteInstallment, markInstallmentPaid, unmarkInstallmentPaid } from '../data/actions';
 import { installmentSchedule, installmentStats } from '../lib/calc';
-import { INSTALLMENT_TYPES } from '../lib/categories';
+import { INSTALLMENT_TYPES, hueStyle } from '../lib/categories';
 import { diffDays, formatDate, formatMonth, formatShortDate, monthsBetween, today } from '../lib/dates';
 import { formatAccount, formatMoney } from '../lib/money';
 import type { MonthKey } from '../types';
@@ -68,7 +68,7 @@ export function InstallmentDetail() {
 
       <section className="flex flex-col gap-5">
         <div className="flex items-center gap-3 text-muted">
-          <span className="grid size-10 place-items-center rounded-full bg-accent-soft text-accent">
+          <span className="grid size-10 place-items-center rounded-full" style={hueStyle(meta.hue)}>
             <Icon size={19} />
           </span>
           <span>

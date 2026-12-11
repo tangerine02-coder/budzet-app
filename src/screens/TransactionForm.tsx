@@ -115,14 +115,14 @@ function TransactionFormInner({ existing, initialKind }: { existing?: Transactio
               label="Kategoria"
               value={expenseCat}
               onChange={setExpenseCat}
-              options={PICKABLE_EXPENSE.map((c) => ({ value: c, label: EXPENSE_CATEGORIES[c].label, icon: EXPENSE_CATEGORIES[c].icon }))}
+              options={PICKABLE_EXPENSE.map((c) => ({ value: c, label: EXPENSE_CATEGORIES[c].label, icon: EXPENSE_CATEGORIES[c].icon, hue: EXPENSE_CATEGORIES[c].hue }))}
             />
           ) : (
             <CategoryPicker
               label="Typ przychodu"
               value={incomeCat}
               onChange={setIncomeCat}
-              options={Object.entries(INCOME_CATEGORIES).map(([c, m]) => ({ value: c as IncomeCategory, label: m.label, icon: m.icon }))}
+              options={Object.entries(INCOME_CATEGORIES).map(([c, m]) => ({ value: c as IncomeCategory, label: m.label, icon: m.icon, hue: m.hue }))}
             />
           ))}
         <TextInput

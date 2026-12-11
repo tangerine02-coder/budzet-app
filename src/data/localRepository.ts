@@ -36,7 +36,11 @@ export class LocalRepository<T extends BaseEntity> implements Repository<T> {
 
   private commit(next: T[]) {
     this.items = next;
-    localStorage.setItem(this.key, JSON.stringify(next));
+    try {
+      localStorage.setItem(this.key, JSON.stringify(next));
+    } catch {
+      // pamięć przeglądarki niedostępna (tryb prywatny, blokada) — dane zostają w pamięci do zamknięcia
+    }
     this.emit();
   }
 

@@ -108,6 +108,7 @@ function BillsTab() {
                 key={b.id}
                 to={`/rachunki/${b.id}`}
                 icon={BILL_CATEGORIES[b.category].icon}
+                hue={BILL_CATEGORIES[b.category].hue}
                 iconTone="muted"
                 title={b.name}
                 subtitle="wstrzymany"
@@ -138,6 +139,7 @@ function BillRow({ bill, month, todayDate }: { bill: Bill; month: string; todayD
     <ListRow
       to={`/rachunki/${bill.id}`}
       icon={BILL_CATEGORIES[bill.category].icon}
+      hue={BILL_CATEGORIES[bill.category].hue}
       iconTone={status === 'overdue' ? 'expense' : 'accent'}
       title={bill.name}
       subtitle={<span className={cx(status === 'overdue' && 'text-expense')}>{subtitle}</span>}
@@ -189,6 +191,7 @@ function InstallmentsTab() {
                 key={inst.id}
                 to={`/raty/${inst.id}`}
                 icon={meta.icon}
+                hue={meta.hue}
                 iconTone={stats.overdueCount ? 'expense' : inst.paused ? 'muted' : 'accent'}
                 title={inst.name}
                 subtitle={
@@ -275,6 +278,7 @@ function SubscriptionsTab() {
                   key={s.id}
                   to={`/subskrypcje/${s.id}`}
                   icon={SUBSCRIPTION_CATEGORIES[s.category].icon}
+                  hue={SUBSCRIPTION_CATEGORIES[s.category].hue}
                   title={s.name}
                   subtitle={next ? `następna płatność ${formatDate(next)}` : undefined}
                   right={
@@ -396,7 +400,7 @@ function HistoryTab() {
                     key={tx.id}
                     to={`/transakcje/${tx.id}`}
                     icon={meta.icon}
-                    iconTone={tx.kind === 'income' ? 'income' : 'neutral'}
+                    hue={meta.hue}
                     title={tx.description || meta.label}
                     subtitle={`${weekdayShort(tx.date)}, ${formatDate(tx.date)}${tx.description ? `, ${meta.label}` : ''}`}
                     right={

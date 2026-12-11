@@ -12,7 +12,8 @@ const ROUTE: Record<Obligation['kind'], string> = {
 
 /**
  * Pasek miesiąca: każdy dzień to kreska, a nad nią znaczniki płatności przypadających tego dnia.
- * Pełne kółko = zapłacone, pierścień = do zapłaty, czerwone = po terminie, romb = subskrypcja.
+ * Rysowany na zielonej karcie salda. Zielone kółko = zapłacone, bursztynowy pierścień = do zapłaty,
+ * czerwone = po terminie, fioletowy romb = subskrypcja.
  */
 export function MonthStrip({
   month,
@@ -63,10 +64,10 @@ export function MonthStrip({
                       key={o.key}
                       className={cx(
                         'block size-[9px] rounded-full sm:size-[11px]',
-                        o.status === 'paid' && 'bg-income',
-                        o.status === 'due' && 'border-2 border-accent bg-surface',
-                        o.status === 'overdue' && 'bg-expense',
-                        o.status === 'scheduled' && 'size-[8px]! rotate-45 rounded-[1.5px]! border-2 border-muted bg-surface sm:size-[9px]!',
+                        o.status === 'paid' && 'bg-hero-income',
+                        o.status === 'due' && 'border-2 border-hero-due bg-hero',
+                        o.status === 'overdue' && 'bg-hero-expense ring-2 ring-hero-expense/30',
+                        o.status === 'scheduled' && 'size-[8px]! rotate-45 rounded-[1.5px]! border-2 border-hero-scheduled bg-hero sm:size-[9px]!',
                       )}
                     />
                   ))}
@@ -76,15 +77,15 @@ export function MonthStrip({
                 aria-hidden
                 className={cx(
                   'block w-[2px] rounded-full',
-                  isToday ? 'h-[22px] w-[3px] bg-accent' : items.length ? 'h-[14px]' : 'h-[9px]',
-                  !isToday && (past ? 'bg-ink/45' : 'bg-ink/15'),
+                  isToday ? 'h-[22px] w-[3px] bg-hero-income' : items.length ? 'h-[14px]' : 'h-[9px]',
+                  !isToday && (past ? 'bg-hero-ink/55' : 'bg-hero-ink/20'),
                 )}
               />
             </div>
           );
         })}
       </div>
-      <div className="relative mt-1.5 h-4 text-[11px] text-faint">
+      <div className="relative mt-1.5 h-4 text-[11px] text-hero-muted">
         {[1, 10, 20, n]
           .filter((d) => !isCurrent || Math.abs(d - todayNum) > 2)
           .map((d) => (
@@ -98,7 +99,7 @@ export function MonthStrip({
           ))}
         {isCurrent && (
           <span
-            className="absolute -translate-x-1/2 font-semibold text-accent"
+            className="absolute -translate-x-1/2 font-semibold text-hero-income"
             style={{ left: `${((todayNum - 0.5) / n) * 100}%` }}
           >
             dziś
