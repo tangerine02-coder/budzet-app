@@ -1,0 +1,206 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/onest/wght.css';
+@import '@fontsource-variable/bricolage-grotesque/standard.css';
+
+/* ---------- Tokeny kolorów ----------
+   Jasny: chłodny papier i granat jak farba na banknocie, ultramaryna jako kolor działań.
+   Ciemny: nocny granat, te same role w jaśniejszych odcieniach. */
+:root {
+  --paper: #f3f4f7;
+  --surface: #ffffff;
+  --sunken: #e9ebf1;
+  --ink: #1b2236;
+  --muted: #5f6680;
+  --faint: #8c92a8;
+  --line: #dcdfe8;
+  --accent: #3346c8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4e7fb;
+  --income: #1e7b4f;
+  --income-soft: #ddf1e6;
+  --expense: #b4233c;
+  --expense-soft: #f8e1e5;
+  --warn: #a86a0c;
+  --warn-soft: #f7ecd6;
+  --shadow: 0 1px 2px rgb(27 34 54 / 0.06), 0 8px 24px -12px rgb(27 34 54 / 0.18);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #10131f;
+    --surface: #191d2c;
+    --sunken: #0b0e18;
+    --ink: #e9ebf3;
+    --muted: #9aa0b8;
+    --faint: #6d7390;
+    --line: #2a2f44;
+    --accent: #94a2ff;
+    --accent-ink: #10131f;
+    --accent-soft: #232a52;
+    --income: #5bc98f;
+    --income-soft: #17322a;
+    --expense: #ff7a8a;
+    --expense-soft: #3a1b25;
+    --warn: #e8b04b;
+    --warn-soft: #362a14;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: #10131f;
+  --surface: #191d2c;
+  --sunken: #0b0e18;
+  --ink: #e9ebf3;
+  --muted: #9aa0b8;
+  --faint: #6d7390;
+  --line: #2a2f44;
+  --accent: #94a2ff;
+  --accent-ink: #10131f;
+  --accent-soft: #232a52;
+  --income: #5bc98f;
+  --income-soft: #17322a;
+  --expense: #ff7a8a;
+  --expense-soft: #3a1b25;
+  --warn: #e8b04b;
+  --warn-soft: #362a14;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-income: var(--income);
+  --color-income-soft: var(--income-soft);
+  --color-expense: var(--expense);
+  --color-expense-soft: var(--expense-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Onest Variable', system-ui, sans-serif;
+  --shadow-lift: var(--shadow);
+}
+
+/* ---------- Podstawy ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 100dvh;
+}
+
+/* Kwoty zawsze w cyfrach tabelarycznych, żeby kolumny się zgadzały. */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 96;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Dialogi (bottom sheet na telefonie, okno na komputerze) ---------- */
+dialog.sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 560px;
+  max-height: 88dvh;
+  border: 0;
+  padding: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+dialog.sheet::backdrop {
+  background: rgb(11 14 24 / 0.45);
+}
+
+dialog.sheet[open] {
+  animation: sheet-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (min-width: 900px) {
+  dialog.sheet {
+    margin: auto;
+    border-radius: 22px;
+  }
+  dialog.sheet[open] {
+    animation-name: sheet-pop;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0.4;
+  }
+}
+
+@keyframes sheet-pop {
+  from {
+    transform: scale(0.97);
+    opacity: 0;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Usunięcie strzałek z pól liczbowych */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
