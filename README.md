@@ -17,10 +17,11 @@ Przy pierwszym otwarciu aplikacja prosi o ustawienie PIN-u (4–6 cyfr). Żeby s
 
 ## Wdrożenie (GitHub Pages)
 
-Każdy push na `main` buduje aplikację i publikuje ją przez GitHub Actions (`.github/workflows/deploy.yml`).
-Jednorazowo w repozytorium: **Settings → Pages → Source: GitHub Actions**.
+Każdy push na `main` uruchamia testy, buduje aplikację (`.github/workflows/deploy.yml`) i wypycha ją
+na gałąź `gh-pages`, z której GitHub Pages serwuje stronę. Ustawienie w repozytorium:
+**Settings → Pages → Source: Deploy from a branch → `gh-pages` / (root)**.
 
-Adres: `https://<użytkownik>.github.io/<nazwa-repo>/`. Na telefonie: otwórz adres w przeglądarce →
+Adres: `https://tangerine02-coder.github.io/budzet-app/`. Na telefonie: otwórz adres w przeglądarce →
 menu → „Dodaj do ekranu głównego”.
 
 ## Gdzie są dane
